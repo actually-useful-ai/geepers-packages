@@ -1,0 +1,58 @@
+{
+  "name": "@geepers/media",
+  "version": "1.0.0",
+  "description": "Headless TypeScript library for LLM media generation — images, video, and speech",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./image": {
+      "types": "./dist/image.d.ts",
+      "import": "./dist/image.js"
+    },
+    "./video": {
+      "types": "./dist/video.d.ts",
+      "import": "./dist/video.js"
+    },
+    "./tts": {
+      "types": "./dist/tts.d.ts",
+      "import": "./dist/tts.js"
+    },
+    "./retry": {
+      "types": "./dist/retry.d.ts",
+      "import": "./dist/retry.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "media-generation",
+    "image-generation",
+    "tts",
+    "text-to-speech",
+    "video",
+    "llm",
+    "geepers",
+    "retry",
+    "batch"
+  ],
+  "author": "Luke Steuber <luke@lukesteuber.com>",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/lukeslp/geepers-media",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lukeslp/geepers-media.git"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

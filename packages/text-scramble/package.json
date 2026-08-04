@@ -1,0 +1,41 @@
+{
+  "name": "@geepers/text-scramble",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Glitchy text animation effect — scrambles characters during transitions with randomized timing. Zero dependencies, works in any browser.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "text-animation",
+    "scramble",
+    "glitch",
+    "animation",
+    "vanilla-js",
+    "zero-dependencies"
+  ],
+  "author": "Luke Steuber <luke@lukesteuber.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/lukeslp/text-scramble",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lukeslp/text-scramble.git"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

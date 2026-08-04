@@ -1,0 +1,35 @@
+{
+  "name": "@geepers/theme",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Minimalist zinc/indigo CSS design system with light/dark mode — Swiss Design philosophy with 8px grid, system fonts, and 38 custom properties",
+  "main": "./src/io-theme.css",
+  "exports": {
+    ".": "./src/io-theme.css",
+    "./theme": "./src/io-theme.css",
+    "./toggle": "./src/theme-toggle.js"
+  },
+  "files": [
+    "src/",
+    "LICENSE"
+  ],
+  "keywords": [
+    "css",
+    "design-system",
+    "swiss-design",
+    "theme",
+    "dark-mode",
+    "light-dark",
+    "custom-properties",
+    "minimal",
+    "zinc",
+    "indigo"
+  ],
+  "author": "Luke Steuber <luke@lukesteuber.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/lukeslp/swiss-theme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lukeslp/swiss-theme.git"
+  }
+}
