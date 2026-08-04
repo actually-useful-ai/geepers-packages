@@ -7,7 +7,7 @@
  *
  * @example
  * ```ts
- * import { SSEChat } from '@lukeslp/geepers-chat';
+ * import { SSEChat } from '@geepers/sse';
  *
  * const chat = new SSEChat({
  *   apiUrl: 'https://api.example.com/v1/llm/chat',

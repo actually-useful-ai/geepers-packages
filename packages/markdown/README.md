@@ -1,5 +1,7 @@
 # @geepers/markdown
 
+> **Deprecated:** `@geepers/chat` now owns markdown rendering for the Geepers chat interface. This package remains available for existing standalone integrations.
+
 [![npm](https://img.shields.io/npm/v/@geepers/markdown)](https://www.npmjs.com/package/@geepers/markdown)
 [![license](https://img.shields.io/npm/l/@geepers/markdown)](./LICENSE)
 [![types](https://img.shields.io/npm/types/@geepers/markdown)](./src/index.ts)

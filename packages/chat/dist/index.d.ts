@@ -117,8 +117,8 @@ interface ChatConfig {
  * Manages conversation state, localStorage persistence, and SSE streaming.
  * Emits typed events so any UI layer (or no UI at all) can consume state changes.
  *
- * Uses @geepers/sse (SSEChat) for actual streaming — this class only handles
- * state, persistence, and orchestration.
+ * Uses the package's internal SSE client for actual streaming; this class
+ * handles state, persistence, and orchestration.
  */
 
 declare class ChatCore {

@@ -1,8 +1,8 @@
-# @lukeslp/swiss-theme
+# @geepers/theme
 
 Minimalist zinc/indigo CSS design system with light/dark mode.
 
-![npm](https://img.shields.io/npm/v/@lukeslp/swiss-theme.svg)
+![npm](https://img.shields.io/npm/v/@geepers/theme.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 Swiss Design philosophy: 8px grid, system fonts, sharp edges, 38 CSS custom properties. One stylesheet covers layout, typography, forms, buttons, tables, tabs, toasts, and responsive breakpoints. Light/dark toggle included.
@@ -10,7 +10,7 @@ Swiss Design philosophy: 8px grid, system fonts, sharp edges, 38 CSS custom prop
 ## Install
 
 ```bash
-npm install @lukeslp/swiss-theme
+npm install @geepers/theme
 ```
 
 ## Usage
@@ -18,13 +18,13 @@ npm install @lukeslp/swiss-theme
 ### Via CSS import
 
 ```css
-@import '@lukeslp/swiss-theme';
+@import '@geepers/theme';
 ```
 
 ### Via `<link>` tag
 
 ```html
-<link rel="stylesheet" href="node_modules/@lukeslp/swiss-theme/src/io-theme.css">
+<link rel="stylesheet" href="node_modules/@geepers/theme/src/io-theme.css">
 ```
 
 ### With the theme toggle
@@ -35,13 +35,13 @@ The toggle script auto-initializes on load, reads `prefers-color-scheme`, and pe
 <!-- Add a button with class="theme-toggle" anywhere and it wires itself up -->
 <button class="theme-toggle">Dark</button>
 
-<script src="node_modules/@lukeslp/swiss-theme/src/theme-toggle.js"></script>
+<script src="node_modules/@geepers/theme/src/theme-toggle.js"></script>
 ```
 
 Or inject a button programmatically:
 
 ```js
-import '@lukeslp/swiss-theme/toggle';
+import '@geepers/theme/toggle';
 
 // Append a toggle button into any container
 window.injectThemeToggle('.io-header-right');

@@ -1,6 +1,6 @@
 {
   "name": "@geepers/jobs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Framework-agnostic async job tracking with polling and localStorage persistence",
   "type": "module",
   "main": "./dist/index.js",
@@ -32,15 +32,24 @@
   ],
   "author": "Luke Steuber <luke@lukesteuber.com>",
   "license": "MIT",
-  "homepage": "https://github.com/lukeslp/geepers-jobs",
+  "homepage": "https://github.com/actually-useful-ai/geepers-packages/tree/main/packages/jobs",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lukeslp/geepers-jobs.git"
+    "url": "git+https://github.com/actually-useful-ai/geepers-packages.git",
+    "directory": "packages/jobs"
+  },
+  "bugs": {
+    "url": "https://github.com/actually-useful-ai/geepers-packages/issues"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "events": "^3.3.0"
   },
   "devDependencies": {
+    "@types/node": "^20.0.0",
     "typescript": "^5.0.0"
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@geepers/markdown",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Markdown renderer for LLM chat output — marked + highlight.js + optional KaTeX",
   "type": "module",
   "main": "./dist/index.js",
@@ -36,14 +36,16 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lukeslp/geepers-markdown.git"
+    "url": "git+https://github.com/actually-useful-ai/geepers-packages.git",
+    "directory": "packages/markdown"
   },
-  "homepage": "https://github.com/lukeslp/geepers-markdown",
+  "homepage": "https://github.com/actually-useful-ai/geepers-packages/tree/main/packages/markdown",
   "bugs": {
-    "url": "https://github.com/lukeslp/geepers-markdown/issues"
+    "url": "https://github.com/actually-useful-ai/geepers-packages/issues"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "engines": {
     "node": ">=18.0.0"

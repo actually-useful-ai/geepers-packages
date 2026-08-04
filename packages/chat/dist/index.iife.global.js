@@ -1,25 +1,50 @@
-var GChat = (function (exports) {
-  'use strict';
+"use strict";
+var GChat = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // node_modules/@geepers/sse/dist/index.js
+  // src/index.ts
+  var src_exports = {};
+  __export(src_exports, {
+    ChatCore: () => ChatCore,
+    ChatUI: () => ChatUI,
+    ConversationStorage: () => ConversationStorage,
+    MODELS: () => MODELS,
+    PROVIDER_KEYS: () => PROVIDER_KEYS,
+    default: () => ChatUI,
+    getProviderConfig: () => getProviderConfig,
+    isKnownProvider: () => isKnownProvider
+  });
+
+  // src/core/sse.ts
   function extractContent(parsed) {
-    if (typeof parsed.content === "string")
-      return parsed.content;
+    if (typeof parsed.content === "string") return parsed.content;
     const choices = parsed.choices;
     if (choices?.[0]) {
       const delta2 = choices[0].delta;
-      if (delta2?.content)
-        return delta2.content;
+      if (delta2?.content) return delta2.content;
     }
     const message = parsed.message;
-    if (message?.content)
-      return message.content;
+    if (message?.content) return message.content;
     const contentBlock = parsed.content_block;
-    if (contentBlock?.text)
-      return contentBlock.text;
+    if (contentBlock?.text) return contentBlock.text;
     const delta = parsed.delta;
-    if (delta?.text)
-      return delta.text;
+    if (delta?.text) return delta.text;
     return "";
   }
   var SSEChat = class {
@@ -62,7 +87,9 @@ var GChat = (function (exports) {
         });
         if (!response.ok) {
           const errorText = await response.text();
-          const error = new Error(response.status === 401 ? "Invalid API key" : response.status === 429 ? "Rate limit exceeded" : `HTTP ${response.status}: ${errorText}`);
+          const error = new Error(
+            response.status === 401 ? "Invalid API key" : response.status === 429 ? "Rate limit exceeded" : `HTTP ${response.status}: ${errorText}`
+          );
           onError?.(error);
           throw error;
         }
@@ -71,17 +98,14 @@ var GChat = (function (exports) {
         let buffer = "";
         while (true) {
           const { done, value } = await reader.read();
-          if (done)
-            break;
+          if (done) break;
           buffer += decoder.decode(value, { stream: true });
           const lines = buffer.split("\n");
           buffer = lines.pop() ?? "";
           for (const line of lines) {
-            if (line.trim() === "" || !line.startsWith("data: "))
-              continue;
+            if (line.trim() === "" || !line.startsWith("data: ")) continue;
             const data = line.slice(6);
-            if (data === "[DONE]")
-              continue;
+            if (data === "[DONE]") continue;
             try {
               const parsed = JSON.parse(data);
               const chunk = extractContent(parsed);
@@ -1540,20 +1564,6 @@ var GChat = (function (exports) {
   // ========== Style injection ==========
   _ChatUI.stylesInjected = false;
   var ChatUI = _ChatUI;
-
-  exports.ChatCore = ChatCore;
-  exports.ChatUI = ChatUI;
-  exports.ConversationStorage = ConversationStorage;
-  exports.MODELS = MODELS;
-  exports.PROVIDER_KEYS = PROVIDER_KEYS;
-  exports.default = ChatUI;
-  exports.getProviderConfig = getProviderConfig;
-  exports.isKnownProvider = isKnownProvider;
-
-  Object.defineProperty(exports, '__esModule', { value: true });
-
-  return exports;
-
-})({});
-//# sourceMappingURL=index.iife.global.js.map
+  return __toCommonJS(src_exports);
+})();
 //# sourceMappingURL=index.iife.global.js.map

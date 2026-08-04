@@ -1,6 +1,6 @@
 {
   "name": "@geepers/text-scramble",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Glitchy text animation effect — scrambles characters during transitions with randomized timing. Zero dependencies, works in any browser.",
   "main": "./dist/index.js",
@@ -30,10 +30,18 @@
   ],
   "author": "Luke Steuber <luke@lukesteuber.com>",
   "license": "MIT",
-  "homepage": "https://github.com/lukeslp/text-scramble",
+  "homepage": "https://github.com/actually-useful-ai/geepers-packages/tree/main/packages/text-scramble",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lukeslp/text-scramble.git"
+    "url": "git+https://github.com/actually-useful-ai/geepers-packages.git",
+    "directory": "packages/text-scramble"
+  },
+  "bugs": {
+    "url": "https://github.com/actually-useful-ai/geepers-packages/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "devDependencies": {
     "typescript": "^5.0.0"

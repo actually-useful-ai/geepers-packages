@@ -1,8 +1,10 @@
-# @lukeslp/geepers-chat
+# @geepers/sse
+
+> **Deprecated:** the streaming client is included directly in `@geepers/chat`. Existing standalone integrations can continue to use this package.
 
 SSE streaming chat client for multi-provider LLM APIs — no framework required.
 
-![npm](https://img.shields.io/npm/v/@lukeslp/geepers-chat.svg)
+![npm](https://img.shields.io/npm/v/@geepers/sse.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)
 
@@ -11,13 +13,13 @@ Handles Server-Sent Events parsing, content extraction from OpenAI / Anthropic /
 ## Install
 
 ```bash
-npm install @lukeslp/geepers-chat
+npm install @geepers/sse
 ```
 
 ## Usage
 
 ```ts
-import { SSEChat } from '@lukeslp/geepers-chat';
+import { SSEChat } from '@geepers/sse';
 
 const chat = new SSEChat({
   apiUrl: 'https://api.example.com/v1/llm/chat',

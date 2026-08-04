@@ -1,6 +1,6 @@
 {
   "name": "@geepers/theme",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Minimalist zinc/indigo CSS design system with light/dark mode — Swiss Design philosophy with 8px grid, system fonts, and 38 custom properties",
   "main": "./src/io-theme.css",
@@ -27,9 +27,17 @@
   ],
   "author": "Luke Steuber <luke@lukesteuber.com>",
   "license": "MIT",
-  "homepage": "https://github.com/lukeslp/swiss-theme",
+  "homepage": "https://github.com/actually-useful-ai/geepers-packages/tree/main/packages/theme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lukeslp/swiss-theme.git"
+    "url": "git+https://github.com/actually-useful-ai/geepers-packages.git",
+    "directory": "packages/theme"
+  },
+  "bugs": {
+    "url": "https://github.com/actually-useful-ai/geepers-packages/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

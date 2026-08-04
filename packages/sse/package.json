@@ -1,6 +1,6 @@
 {
   "name": "@geepers/sse",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "SSE streaming chat client for multi-provider LLM APIs. Handles Server-Sent Events parsing, content extraction from various provider response formats, and streaming display. Zero framework dependencies.",
   "main": "./dist/index.js",
@@ -14,10 +14,12 @@
   "files": [
     "dist/",
     "src/",
+    "README.md",
     "LICENSE"
   ],
   "scripts": {
     "build": "tsc",
+    "check": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
@@ -32,10 +34,18 @@
   ],
   "author": "Luke Steuber <luke@lukesteuber.com>",
   "license": "MIT",
-  "homepage": "https://github.com/lukeslp/geepers-chat",
+  "homepage": "https://github.com/actually-useful-ai/geepers-packages/tree/main/packages/sse",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lukeslp/geepers-chat.git"
+    "url": "git+https://github.com/actually-useful-ai/geepers-packages.git",
+    "directory": "packages/sse"
+  },
+  "bugs": {
+    "url": "https://github.com/actually-useful-ai/geepers-packages/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "devDependencies": {
     "typescript": "^5.0.0"

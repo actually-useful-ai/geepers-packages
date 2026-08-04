@@ -1,6 +1,6 @@
 {
   "name": "@geepers/media",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Headless TypeScript library for LLM media generation — images, video, and speech",
   "type": "module",
   "main": "./dist/index.js",
@@ -45,12 +45,17 @@
   "author": "Luke Steuber <luke@lukesteuber.com>",
   "license": "MIT",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
-  "homepage": "https://github.com/lukeslp/geepers-media",
+  "homepage": "https://github.com/actually-useful-ai/geepers-packages/tree/main/packages/media",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lukeslp/geepers-media.git"
+    "url": "git+https://github.com/actually-useful-ai/geepers-packages.git",
+    "directory": "packages/media"
+  },
+  "bugs": {
+    "url": "https://github.com/actually-useful-ai/geepers-packages/issues"
   },
   "devDependencies": {
     "typescript": "^5.0.0"
