@@ -157,6 +157,14 @@ function escapeHtml(str: string): string {
 }
 
 /**
+ * Escape Marked's text and attributes without encoding existing entities again.
+ * Entity references cannot terminate a quoted HTML attribute or create a tag.
+ */
+function escapeMarkedText(str: string): string {
+  return escapeHtml(str).replace(/&amp;((?:#\d+|#x[\da-f]+|[a-z][\da-z]*);)/gi, '&$1');
+}
+
+/**
  * Allow web links, email, telephone, and relative URLs.
  * Reject entity-encoded schemes and controls before HTML parsing can decode them.
  */
@@ -237,15 +245,15 @@ function buildRenderer(opts: Required<RenderOptions>, hljs: HljsLike | undefined
   renderer.link = (href: string, title: string | null | undefined, text: string): string => {
     const safeHref = sanitizeHref(href);
     if (!safeHref) return text;
-    const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
+    const titleAttr = title ? ` title="${escapeMarkedText(title)}"` : '';
     const external = opts.sanitizeLinks ? ' target="_blank" rel="noopener noreferrer"' : '';
-    return `<a href="${escapeHtml(safeHref)}"${external}${titleAttr}>${text}</a>`;
+    return `<a href="${escapeMarkedText(safeHref)}"${external}${titleAttr}>${text}</a>`;
   };
   renderer.image = (href: string, title: string | null | undefined, text: string): string => {
     const safeHref = sanitizeHref(href);
-    if (!safeHref || /^(?:mailto:|tel:)/i.test(safeHref)) return escapeHtml(text);
-    const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
-    return `<img src="${escapeHtml(safeHref)}" alt="${escapeHtml(text)}"${titleAttr}>`;
+    if (!safeHref || /^(?:mailto:|tel:)/i.test(safeHref)) return escapeMarkedText(text);
+    const titleAttr = title ? ` title="${escapeMarkedText(title)}"` : '';
+    return `<img src="${escapeMarkedText(safeHref)}" alt="${escapeMarkedText(text)}"${titleAttr}>`;
   };
 
   return renderer;
