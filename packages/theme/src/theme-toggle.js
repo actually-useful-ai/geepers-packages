@@ -1,13 +1,13 @@
 /**
- * Swiss Theme — Light/Dark Toggle
+ * Swiss Theme: Light/Dark Toggle
  * Syncs preference across pages via localStorage.
  *
  * Usage:
- *   import '@lukeslp/swiss-theme'
- *   import '@lukeslp/swiss-theme/toggle'
+ *   import '@geepers/theme'
+ *   import '@geepers/theme/toggle'
  *
  * Or in a <script> tag:
- *   <script src="node_modules/@lukeslp/swiss-theme/src/theme-toggle.js"></script>
+ *   <script src="node_modules/@geepers/theme/src/theme-toggle.js"></script>
  *
  * Exports: initTheme(), toggleTheme(), injectThemeToggle(containerSelector)
  */

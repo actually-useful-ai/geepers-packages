@@ -40,6 +40,10 @@ export const MODELS: Record<Provider, ProviderConfig> = {
     model: 'gemini-2.5-flash',
     label: 'Google Gemini 2.5',
   },
+  groq: {
+    model: 'llama-3.3-70b-versatile',
+    label: 'Groq',
+  },
   ollama: {
     model: 'llama3.2:3b',
     label: 'Ollama (Local)',

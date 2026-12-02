@@ -1,5 +1,5 @@
 /**
- * TextScramble — Glitchy text animation effect
+ * TextScramble: Glitchy text animation effect
  *
  * Scrambles characters during text transitions with randomized timing.
  * Each character independently transitions from old to new through random
@@ -7,7 +7,7 @@
  *
  * @example
  * ```ts
- * import { TextScramble } from '@lukeslp/text-scramble';
+ * import { TextScramble } from '@geepers/text-scramble';
  *
  * const el = document.getElementById('title')!;
  * const scramble = new TextScramble(el);
@@ -86,15 +86,15 @@ export class TextScramble {
 
       if (this.frame >= end) {
         complete++;
-        output += to;
+        output += this.escapeHtml(to);
       } else if (this.frame >= start) {
         if (!char || Math.random() < 0.28) {
           char = this.randomChar();
           this.queue[i].char = char;
         }
-        output += `<span class="dud">${char}</span>`;
+        output += `<span class="dud">${this.escapeHtml(char)}</span>`;
       } else {
-        output += from;
+        output += this.escapeHtml(from);
       }
     }
 
@@ -109,7 +109,11 @@ export class TextScramble {
   }
 
   private randomChar(): string {
-    return this.chars[Math.floor(Math.random() * this.chars.length)];
+    return this.chars[Math.floor(Math.random() * this.chars.length)] ?? '';
+  }
+
+  private escapeHtml(text: string): string {
+    return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 }
 

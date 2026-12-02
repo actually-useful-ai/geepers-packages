@@ -1,10 +1,12 @@
 /** HTML template that loads the IIFE bundle and mounts ChatUI */
 
 import type { DetectedProvider } from './types.js';
+import { PROVIDER_KEYS } from '../core/providers.js';
 
 export function getHtml(providers: DetectedProvider[], mode: string): string {
-  const firstProvider = providers[0]?.name ?? 'xai';
-  const availableNames = JSON.stringify(providers.map(p => p.name));
+  const available = mode === 'gateway' ? PROVIDER_KEYS : providers.map(p => p.name);
+  const firstProvider = available[0] ?? 'xai';
+  const availableNames = JSON.stringify(available);
 
   return `<!DOCTYPE html>
 <html lang="en">

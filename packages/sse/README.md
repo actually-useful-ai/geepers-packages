@@ -2,13 +2,9 @@
 
 > **Deprecated:** the streaming client is included directly in `@geepers/chat`. Existing standalone integrations can continue to use this package.
 
-SSE streaming chat client for multi-provider LLM APIs — no framework required.
+SSE streaming chat client for multi-provider LLM APIs: no framework required.
 
-![npm](https://img.shields.io/npm/v/@geepers/sse.svg)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)
-
-Handles Server-Sent Events parsing, content extraction from OpenAI / Anthropic / xAI / custom gateway response formats, and streaming display. Drop it into any project — vanilla JS, React, Vue, whatever.
+Handles Server-Sent Events parsing, content extraction from OpenAI / Anthropic / xAI / custom gateway response formats, and streaming display. Drop it into any project: vanilla JS, React, Vue, whatever.
 
 ## Install
 
@@ -51,7 +47,7 @@ chat.send({
   onDone: (text) => console.log(text),
 });
 
-// Cancel mid-stream — onDone fires with whatever arrived
+// Cancel mid-stream: onDone fires with whatever arrived
 setTimeout(() => controller.abort(), 2000);
 ```
 
@@ -100,17 +96,10 @@ Update the API key at runtime without creating a new instance.
 ### Provider format support
 
 Automatically detects and extracts content from:
-- **OpenAI** — `choices[0].delta.content`
-- **Anthropic** — `delta.text`, `content_block.text`
-- **xAI / custom gateways** — direct `content` field
-
-## Author
-
-**Luke Steuber**
-- Website: [lukesteuber.com](https://lukesteuber.com)
-- Bluesky: [@lukesteuber.com](https://bsky.app/profile/lukesteuber.com)
-- Email: luke@lukesteuber.com
+- **OpenAI**: `choices[0].delta.content`
+- **Anthropic**: `delta.text`, `content_block.text`
+- **xAI / custom gateways**: direct `content` field
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT License: see [LICENSE](LICENSE) for details.

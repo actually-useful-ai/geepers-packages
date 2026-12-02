@@ -2,10 +2,6 @@
 
 Glitchy text animation that scrambles characters during transitions with randomized timing.
 
-![npm](https://img.shields.io/npm/v/@geepers/text-scramble.svg)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)
-
 Each character independently transitions from old to new through random intermediate characters. Uses `requestAnimationFrame` for smooth 60fps rendering. Zero dependencies, works in any browser.
 
 ## Install
@@ -74,13 +70,6 @@ Animates the element's text from its current content to `newText`. Resolves when
 
 For each character position, the animation picks a random `start` frame (0–80) and `end` frame (start + 0–80). Before `start`, the old character shows. Between `start` and `end`, a random character from the set flickers at ~28% probability per frame. After `end`, the final character locks in.
 
-## Author
-
-**Luke Steuber**
-- Website: [lukesteuber.com](https://lukesteuber.com)
-- Bluesky: [@lukesteuber.com](https://bsky.app/profile/lukesteuber.com)
-- Email: luke@lukesteuber.com
-
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT License: see [LICENSE](LICENSE) for details.

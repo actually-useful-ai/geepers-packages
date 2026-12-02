@@ -2,10 +2,6 @@
 
 > **Deprecated:** `@geepers/chat` now owns markdown rendering for the Geepers chat interface. This package remains available for existing standalone integrations.
 
-[![npm](https://img.shields.io/npm/v/@geepers/markdown)](https://www.npmjs.com/package/@geepers/markdown)
-[![license](https://img.shields.io/npm/l/@geepers/markdown)](./LICENSE)
-[![types](https://img.shields.io/npm/types/@geepers/markdown)](./src/index.ts)
-
 Markdown renderer built for LLM chat output. Wraps [marked](https://marked.js.org/) with sensible defaults for streaming chat: syntax-highlighted code blocks, sanitized links, tables, and optional KaTeX for math.
 
 Works in the browser and returns a plain HTML string. No framework required.
@@ -44,7 +40,7 @@ document.querySelector('#response').innerHTML = renderLLMMarkdown(markdownText);
 document.querySelector('#response').innerHTML = renderLLMMarkdown(markdownText, {
   highlight: true,      // syntax highlight code blocks (needs highlight.js)
   tables: true,         // render GFM tables
-  sanitizeLinks: true,  // force target="_blank", strip javascript: hrefs
+  sanitizeLinks: true,  // open links externally; unsafe schemes are always blocked
   math: false,          // render LaTeX via KaTeX (needs katex)
   gfm: true,            // GitHub Flavored Markdown
   breaks: true,         // newlines → <br>
@@ -68,7 +64,7 @@ reader.on('chunk', (chunk) => {
 |--------|------|---------|-------------|
 | `highlight` | `boolean` | `true` | Syntax-highlight code blocks via highlight.js. Degrades gracefully if hljs isn't installed. |
 | `tables` | `boolean` | `true` | Render GFM tables. |
-| `sanitizeLinks` | `boolean` | `true` | Force `target="_blank"` + `rel="noopener noreferrer"` on all links, strip `javascript:` and `data:` hrefs. |
+| `sanitizeLinks` | `boolean` | `true` | Add `target="_blank"` and `rel="noopener noreferrer"` to links. Unsafe URL schemes are blocked even when this is `false`. |
 | `math` | `boolean` | `false` | Render `$...$` and `$$...$$` LaTeX via KaTeX. Requires katex peer dep. |
 | `gfm` | `boolean` | `true` | GitHub Flavored Markdown (tables, strikethrough, task lists). |
 | `breaks` | `boolean` | `true` | Convert single newlines to `<br>`. Matches the soft-wrap behavior most chat UIs expect. |
@@ -103,6 +99,12 @@ const html = renderLLMMarkdown(text, { math: true });
 
 ---
 
+## Current limits
+
+Raw HTML in markdown is escaped and displayed as text. Links allow HTTP, HTTPS, email, telephone, and relative URLs; images allow HTTP, HTTPS, and relative URLs. Other schemes, control characters, and entity-encoded schemes are rejected. Code language names, link attributes, image attributes, and failed math output are escaped before insertion into HTML.
+
+Injected highlighter and math renderer instances must be trusted libraries because their HTML output is preserved. The renderer does not sanitize arbitrary HTML returned by custom implementations of those instances.
+
 ## License
 
-MIT — Luke Steuber
+MIT. See [LICENSE](LICENSE).

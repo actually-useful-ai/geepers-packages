@@ -26,15 +26,15 @@ export interface RenderOptions {
   tables?: boolean;
 
   /**
-   * Sanitize links — force target="_blank" and rel="noopener noreferrer"
-   * on all anchor tags, and strip javascript: hrefs.
+   * Open links with target="_blank" and rel="noopener noreferrer".
+   * Unsafe URL schemes are always blocked, including when this is false.
    * Default: true
    */
   sanitizeLinks?: boolean;
 
   /**
    * Enable KaTeX rendering for LaTeX math blocks.
-   * Inline math: $...$ — Block math: $$...$$
+   * Inline math: $...$; block math: $$...$$
    * Requires katex to be installed and available at runtime.
    * Default: false
    */
@@ -59,7 +59,7 @@ export interface RenderOptions {
 // ---------------------------------------------------------------------------
 
 /**
- * Detect highlight.js at runtime without a hard import — it's a peer dep.
+ * Detect highlight.js at runtime without a hard import; it's a peer dep.
  * Accepts an injected instance (for testing or SSR) or looks on globalThis.
  */
 function resolveHljs(): HljsLike | undefined {
@@ -92,7 +92,7 @@ function resolveKatex(): KatexLike | undefined {
 
 /**
  * Pre-process text: replace LaTeX delimiters with placeholder tokens
- * so marked doesn't mangle them. We restore them after rendering.
+ * so marked doesn't mangle them. The rendered output restores the placeholders.
  */
 function extractMath(text: string): { processed: string; blocks: Map<string, string> } {
   const blocks = new Map<string, string>();
@@ -105,7 +105,7 @@ function extractMath(text: string): { processed: string; blocks: Map<string, str
     return key;
   });
 
-  // Inline math ($...$) — avoid matching currency like $5 or $USD
+  // Inline math ($...$): avoid matching currency like $5 or $USD
   const withInlinePlaceholders = withBlockPlaceholders.replace(
     /\$([^$\n]+?)\$/g,
     (_match, inner: string) => {
@@ -134,10 +134,10 @@ function restoreMath(html: string, blocks: Map<string, string>, katex: KatexLike
         throwOnError: false,
         output: 'html',
       });
-      result = result.replace(key, rendered);
+      result = result.replace(key, () => rendered);
     } catch {
       // Leave the raw LaTeX if KaTeX fails
-      result = result.replace(key, isBlock ? `$$${latex}$$` : `$${latex}$`);
+      result = result.replace(key, () => escapeHtml(isBlock ? `$$${latex}$$` : `$${latex}$`));
     }
   });
 
@@ -157,13 +157,17 @@ function escapeHtml(str: string): string {
 }
 
 /**
- * Strip javascript: scheme and data: URIs from href values.
+ * Allow web links, email, telephone, and relative URLs.
+ * Reject entity-encoded schemes and controls before HTML parsing can decode them.
  */
 function sanitizeHref(href: string | null): string | null {
   if (!href) return null;
-  const trimmed = href.trim().toLowerCase();
-  if (trimmed.startsWith('javascript:') || trimmed.startsWith('data:')) return null;
-  return href;
+  const trimmed = href.trim();
+  if (/[\u0000-\u001f\u007f\\]/.test(trimmed)) return null;
+  if (/^(?:https?:\/\/|mailto:|tel:)/i.test(trimmed)) return trimmed;
+  const prefix = trimmed.split(/[/?#]/, 1)[0];
+  if (/[:&]/.test(prefix)) return null;
+  return trimmed;
 }
 
 // ---------------------------------------------------------------------------
@@ -189,6 +193,9 @@ interface KatexLike {
 
 function buildRenderer(opts: Required<RenderOptions>, hljs: HljsLike | undefined): Renderer {
   const renderer = new marked.Renderer();
+
+  // Raw HTML is displayed as text rather than passed through to innerHTML.
+  renderer.html = (html: string): string => escapeHtml(html);
 
   // Code blocks
   if (opts.highlight) {
@@ -216,7 +223,7 @@ function buildRenderer(opts: Required<RenderOptions>, hljs: HljsLike | undefined
         }
       }
 
-      const langClass = language ? ` class="language-${language}"` : '';
+      const langClass = language ? ` class="language-${escapeHtml(language)}"` : '';
       return `<pre><code${langClass}>${highlighted}</code></pre>\n`;
     };
   }
@@ -226,15 +233,20 @@ function buildRenderer(opts: Required<RenderOptions>, hljs: HljsLike | undefined
     return `<code class="inline-code">${escapeHtml(text)}</code>`;
   };
 
-  // Links — sanitize and open externally
-  if (opts.sanitizeLinks) {
-    renderer.link = (href: string, title: string | null | undefined, text: string): string => {
-      const safeHref = sanitizeHref(href);
-      if (!safeHref) return text;
-      const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
-      return `<a href="${safeHref}" target="_blank" rel="noopener noreferrer"${titleAttr}>${text}</a>`;
-    };
-  }
+  // URL validation stays enabled even when external-link decoration is disabled.
+  renderer.link = (href: string, title: string | null | undefined, text: string): string => {
+    const safeHref = sanitizeHref(href);
+    if (!safeHref) return text;
+    const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
+    const external = opts.sanitizeLinks ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `<a href="${escapeHtml(safeHref)}"${external}${titleAttr}>${text}</a>`;
+  };
+  renderer.image = (href: string, title: string | null | undefined, text: string): string => {
+    const safeHref = sanitizeHref(href);
+    if (!safeHref || /^(?:mailto:|tel:)/i.test(safeHref)) return escapeHtml(text);
+    const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
+    return `<img src="${escapeHtml(safeHref)}" alt="${escapeHtml(text)}"${titleAttr}>`;
+  };
 
   return renderer;
 }
@@ -246,7 +258,7 @@ function buildRenderer(opts: Required<RenderOptions>, hljs: HljsLike | undefined
 /**
  * Render LLM chat output as sanitized HTML.
  *
- * Works in the browser — returns an HTML string you can assign to `innerHTML`.
+ * Returns an HTML string you can assign to `innerHTML`. Raw HTML is escaped.
  * highlight.js and KaTeX are optional peer dependencies; the renderer degrades
  * gracefully when they're not present.
  *
@@ -314,7 +326,7 @@ export function renderLLMMarkdown(
 }
 
 /**
- * Inject a highlight.js instance explicitly — useful in SSR / Node.js
+ * Inject a highlight.js instance explicitly, useful in SSR / Node.js
  * environments where globalThis.hljs isn't set.
  *
  * @example

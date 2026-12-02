@@ -1,5 +1,5 @@
 /**
- * ChatUI — DOM renderer for @geepers/chat
+ * ChatUI: DOM renderer for @geepers/chat
  *
  * Mounts a full chat interface into any container element.
  * Drives ChatCore for all state; pure DOM updates on events.
@@ -29,7 +29,7 @@ import { CHAT_CSS } from './styles.js';
 const DEFAULT_HINTS: WelcomeHint[] = [
   { label: 'How do LLMs work?', prompt: 'Explain how large language models work in plain language.' },
   { label: 'Write a function', prompt: 'Write a Python function that finds all prime numbers up to N using the Sieve of Eratosthenes.' },
-  { label: 'REST vs GraphQL', prompt: 'Compare REST and GraphQL APIs — when should I use each?' },
+  { label: 'REST vs GraphQL', prompt: 'Compare REST and GraphQL APIs: when should I use each?' },
 ];
 
 // ========== Helpers ==========
@@ -55,10 +55,77 @@ function renderMarkdown(text: string): string {
   // Use window.marked if available (loaded by host page)
   const w = globalThis as Record<string, unknown>;
   if (w['marked'] && typeof (w['marked'] as Record<string, unknown>)['parse'] === 'function') {
-    return ((w['marked'] as Record<string, unknown>)['parse'] as (s: string) => string)(text);
+    const html = ((w['marked'] as Record<string, unknown>)['parse'] as (s: string) => unknown)(text);
+    if (typeof html === 'string') return sanitizeMarkdown(html);
   }
   // Minimal fallback
   return escHtml(text).replace(/\n/g, '<br>');
+}
+
+/** Rebuild markdown HTML using only inert formatting and validated URLs. */
+function sanitizeMarkdown(html: string): string {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const output = document.createElement('template');
+  const allowed = new Set([
+    'p', 'br', 'hr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote',
+    'ul', 'ol', 'li', 'strong', 'em', 'del', 's', 'pre', 'code', 'span',
+    'table', 'thead', 'tbody', 'tr', 'th', 'td', 'a', 'img', 'input',
+  ]);
+  const blocked = new Set(['script', 'style', 'iframe', 'object', 'embed', 'template']);
+
+  const copy = (source: Node, target: Node): void => {
+    if (source.nodeType === 3) {
+      target.appendChild(document.createTextNode(source.textContent ?? ''));
+      return;
+    }
+    if (source.nodeType !== 1) return;
+    const element = source as Element;
+    const tag = element.localName;
+    if (element.namespaceURI !== 'http://www.w3.org/1999/xhtml' || blocked.has(tag)) return;
+    if (!allowed.has(tag)) {
+      Array.from(element.childNodes).forEach(child => copy(child, target));
+      return;
+    }
+    const clean = document.createElement(tag);
+    for (const attr of ['title', 'alt']) {
+      if (element.hasAttribute(attr)) clean.setAttribute(attr, element.getAttribute(attr)!);
+    }
+    const urlAttr = tag === 'a' ? 'href' : tag === 'img' ? 'src' : null;
+    if (urlAttr && element.hasAttribute(urlAttr)) {
+      const value = element.getAttribute(urlAttr)!;
+      try {
+        const url = new URL(value, 'https://example.invalid/');
+        const schemes = tag === 'a' ? ['http:', 'https:', 'mailto:', 'tel:'] : ['http:', 'https:'];
+        if (schemes.includes(url.protocol)) clean.setAttribute(urlAttr, value);
+      } catch {
+        // Invalid URLs are omitted.
+      }
+    }
+    if (tag === 'a') {
+      clean.setAttribute('target', '_blank');
+      clean.setAttribute('rel', 'noopener noreferrer');
+    }
+    if (tag === 'code' || tag === 'span') {
+      const classes = (element.getAttribute('class') ?? '').split(/\s+/)
+        .filter(value => /^(?:language-|hljs)[a-zA-Z0-9_-]*$/.test(value));
+      if (classes.length) clean.className = classes.join(' ');
+    }
+    if ((tag === 'th' || tag === 'td') && /^(left|center|right)$/.test(element.getAttribute('align') ?? '')) {
+      clean.setAttribute('align', element.getAttribute('align')!);
+    }
+    if (tag === 'input') {
+      if (element.getAttribute('type') !== 'checkbox') return;
+      clean.setAttribute('type', 'checkbox');
+      clean.setAttribute('disabled', '');
+      if (element.hasAttribute('checked')) clean.setAttribute('checked', '');
+    }
+    Array.from(element.childNodes).forEach(child => copy(child, clean));
+    target.appendChild(clean);
+  };
+
+  Array.from(template.content.childNodes).forEach(child => copy(child, output.content));
+  return output.innerHTML;
 }
 
 // ========== ChatUI ==========
@@ -144,7 +211,7 @@ export class ChatUI {
     if (ChatUI.stylesInjected || typeof document === 'undefined') return;
     const style = document.createElement('style');
     style.setAttribute('data-gchat', '');
-    // CSS_RAW may be undefined if bundler doesn't support ?inline — that's OK
+    // CSS_RAW may be undefined if the bundler doesn't support ?inline.
     style.textContent = CHAT_CSS;
     document.head.appendChild(style);
     ChatUI.stylesInjected = true;

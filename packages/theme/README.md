@@ -2,9 +2,6 @@
 
 Minimalist zinc/indigo CSS design system with light/dark mode.
 
-![npm](https://img.shields.io/npm/v/@geepers/theme.svg)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-
 Swiss Design philosophy: 8px grid, system fonts, sharp edges, 38 CSS custom properties. One stylesheet covers layout, typography, forms, buttons, tables, tabs, toasts, and responsive breakpoints. Light/dark toggle included.
 
 ## Install
@@ -66,17 +63,17 @@ Full list of 38 properties in `src/io-theme.css`.
 
 ## What's included
 
-**Layout** — `.container`, `.container-narrow`, `.container-wide`, `.tool-layout`, `.tool-layout-narrow`, `.grid-2`, `.grid-3`, `.grid-auto`, flex utilities
+**Layout**: `.container`, `.container-narrow`, `.container-wide`, `.tool-layout`, `.tool-layout-narrow`, `.grid-2`, `.grid-3`, `.grid-auto`, flex utilities
 
-**Components** — `.card`, `.card-padded`, `.btn`, `.btn-primary`, `.btn-sm`, `.btn-lg`, `.btn.loading`, `.tab-bar`, `.tab-btn`, `.tab-content`, `.toast`, `.drop-zone`, `.spinner`, `.status-dot`, `.status-msg`
+**Components**: `.card`, `.card-padded`, `.btn`, `.btn-primary`, `.btn-sm`, `.btn-lg`, `.btn.loading`, `.tab-bar`, `.tab-btn`, `.tab-content`, `.toast`, `.drop-zone`, `.spinner`, `.status-dot`, `.status-msg`
 
-**Typography** — `h1`–`h3`, `.eyebrow`, `.subtitle`, `.text-muted`, `.text-dim`, `.text-accent`, `.mono`
+**Typography**: `h1`–`h3`, `.eyebrow`, `.subtitle`, `.text-muted`, `.text-dim`, `.text-accent`, `.mono`
 
-**Forms** — `input`, `select`, `textarea`, `label`, `.control-group`, `.form-group`, `.helper-text`, `.grid-controls`
+**Forms**: `input`, `select`, `textarea`, `label`, `.control-group`, `.form-group`, `.helper-text`, `.grid-controls`
 
-**Navigation** — `.io-header`, `.io-nav-wrapper`, `.io-nav-dropdown`, `.io-nav-item`, `.io-footer`
+**Navigation**: `.io-header`, `.io-nav-wrapper`, `.io-nav-dropdown`, `.io-nav-item`, `.io-footer`
 
-**Responsive** — collapses grids and tool layouts to single-column at 768px; tightens padding at 480px
+**Responsive**: collapses grids and tool layouts to single-column at 768px; tightens padding at 480px
 
 ## Toggle API
 
@@ -90,13 +87,6 @@ window.injectThemeToggle(selector)    // Append a button into a container
 
 Storage key: `swiss-theme` in `localStorage`.
 
-## Author
-
-**Luke Steuber**
-- Website: [lukesteuber.com](https://lukesteuber.com)
-- Bluesky: [@lukesteuber.com](https://bsky.app/profile/lukesteuber.com)
-- Email: luke@lukesteuber.com
-
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT License: see [LICENSE](LICENSE) for details.

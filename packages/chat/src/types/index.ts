@@ -13,6 +13,7 @@ export type Provider =
   | 'perplexity'
   | 'huggingface'
   | 'gemini'
+  | 'groq'
   | 'ollama';
 
 export interface ProviderConfig {
